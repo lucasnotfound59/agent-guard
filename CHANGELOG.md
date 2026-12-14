@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Warnings on the same line now share redaction, including Gitleaks matches and inline exception reasons.
+  Command and commit-message warnings hide sensitive input. Dashboard search filters older records for privacy.
 - Clean work is now visible: each agent session logs a `checked` record at the end of a turn (or every 10 minutes
   for agents without a stop hook) with how many files and commands were checked and how many warnings came up. No
   content is stored. Without it, a week with no warnings couldn't be told apart from hooks that never ran.

@@ -101,10 +101,14 @@ why: The path breaks on every other machine and leaks your username.
 fix: Use a path relative to the project, an environment variable, or Path.home().
 ```
 
-- **Keep a flagged line on purpose:** add `agent-guard: allow <rule-id> <reason>` on that line. It's logged as kept, with the reason.
-- **Hidden lines:** warnings from `no-secrets`, from rules that use private terms, and from rules with
-  `check.redact: true` (or `redact: secret`) name the file and line but never repeat the line itself: not in the log,
-  not in agent messages, not in the dashboard. The log (`~/.agent-guard/log/`) is readable only by you.
+- **Keeping a flagged line.** Add `agent-guard: allow <rule-id> <reason>` on that line. The log records the
+  exception and hides the reason when the line is sensitive.
+- **Hidden lines.** When `no-secrets`, a private-terms rule or a rule with `check.redact: true` or
+  `redact: secret` flags a line, all warnings on that line hide the text. You still see the rule, file,
+  line number and suggested fix. This also covers matches that Gitleaks reports at commit time.
+  Command and commit-message warnings check for sensitive patterns before displaying the input.
+  The dashboard filters older snippets and reasons before displaying or searching them. Existing files
+  in `~/.agent-guard/log/` stay unchanged and may still contain sensitive text.
 - **Paths:** globs work like `.gitignore`: `*.py` matches a file name anywhere, `src/**` a folder, and a leading
   `/` anchors to the repo root (`/*.py` is a top-level `.py` file, not one in `src/`). A `path-forbidden` rule can list
   files it lets through under `check.allow`.

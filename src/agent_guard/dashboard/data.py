@@ -14,9 +14,10 @@ from pathlib import Path
 from typing import Any
 
 from agent_guard import adapters, doctor, events, report, review
-from agent_guard.checks import Finding, check_command, check_commit_message, check_files, sensitive
+from agent_guard.checks import (HIDDEN_REASON, Finding, check_command, check_commit_message, check_files,
+                                sensitive, sensitive_patterns)
 from agent_guard.diff import parse_unified, staged, working
-from agent_guard.paths import contract, log_file, repo_root
+from agent_guard.paths import contract, log_file, private_terms_file, repo_root
 from agent_guard.rules import Rule, active_rules, global_rules, validate
 
 WINDOWS: dict[str, float | None] = {"24h": 86400, "7d": 7 * 86400, "30d": 30 * 86400, "all": None}
@@ -52,8 +53,47 @@ def repo_arg(value: str | None) -> Path | None:
 # ------------------------------------------------------------------ the log
 
 
+def _rule_signature() -> tuple:
+    root = repo_root() / "rules"
+    files = [p for sub in ("active", "candidates", "retired") for p in sorted((root / sub).glob("*.yaml"))]
+    parts = []
+    for path in [*files, private_terms_file()]:
+        try:
+            st = path.stat()
+            parts.append((str(path), st.st_size, st.st_mtime_ns))
+        except OSError:
+            continue
+    return tuple(parts)
+
+
+def _redact_history(records: list[dict[str, Any]]) -> None:
+    """Protect old snippets and exception reasons before they reach search, summaries or the page."""
+    active = global_rules("active")
+    hidden = {r.id for r in active + global_rules("candidate") + global_rules("retired") if sensitive(r)}
+    hidden.add("no-secrets")
+    patterns = sensitive_patterns([r for r in active if r.status == "active" and sensitive(r) and not validate(r)])
+
+    def location(rec: dict[str, Any]) -> tuple[str, ...]:
+        return tuple(str(rec.get(k)) for k in ("ts", "agent", "session", "kind", "repo", "path", "line"))
+
+    # Older logs have no check ID. Pair warnings at the same time and location, including Gitleaks-only hits.
+    private_lines = {location(r) for r in records if r.get("path") and r.get("line") and str(r.get("rule")) in hidden}
+    for rec in records:
+        if rec.get("event") == "rule_error" and rec.get("error"):
+            rec["error"] = str(rec["error"]).partition(":")[0]
+        if rec.get("event") not in ("finding", "suppressed"):
+            continue
+        snippet, reason = rec.get("snippet"), rec.get("suppressed")
+        if (str(rec.get("rule")) in hidden or (rec.get("line") and location(rec) in private_lines)
+                or any(p.search(str(s)) for s in (snippet, reason) if s for p in patterns)):
+            if snippet:
+                rec["snippet"] = "[line hidden]"
+            if reason:
+                rec["suppressed"] = HIDDEN_REASON
+
+
 class LogCache:
-    """The parsed event log, reread only when a log file changes (the page polls every few seconds)."""
+    """Cache only displayable records, refreshing when logs or privacy rules change."""
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
@@ -62,11 +102,13 @@ class LogCache:
 
     def records(self) -> list[tuple[float, dict[str, Any]]]:
         """(unix time, record), oldest first. A record's index is its id: the log is append-only."""
-        sig = events.log_signature()
+        sig = events.log_signature(), _rule_signature()
         with self._lock:
             if sig != self._sig:
                 recs = []
-                for rec in events.read_log():
+                records = events.read_log()
+                _redact_history(records)
+                for rec in records:
                     try:
                         t = datetime.fromisoformat(rec["ts"]).timestamp()
                     except (KeyError, TypeError, ValueError):
@@ -81,15 +123,8 @@ class LogCache:
 
 def version(log: LogCache) -> str:
     """Changes when anything the page shows changes: the log, any rule file, or config.yaml."""
-    parts: list[Any] = [events.log_signature()]
+    parts: list[Any] = [events.log_signature(), _rule_signature()]
     root = repo_root()
-    for sub in ("active", "candidates", "retired"):
-        for f in sorted((root / "rules" / sub).glob("*.yaml")):
-            try:
-                st = f.stat()
-                parts.append((sub, f.name, st.st_size, st.st_mtime_ns))
-            except OSError:
-                continue
     try:
         parts.append(("config", (root / "config.yaml").stat().st_mtime_ns))
     except OSError:
@@ -104,27 +139,8 @@ def version(log: LogCache) -> str:
     return hashlib.sha1(repr(parts).encode()).hexdigest()[:16]
 
 
-_SENSITIVE: dict[str, str] = {}
-
-
-def _hidden_rules() -> dict[str, str]:
-    """rule id -> reason, for rules whose matched lines must not be shown (see checks.sensitive)."""
-    if not _SENSITIVE:
-        for status in ("active", "candidate", "retired"):
-            for r in global_rules(status):
-                why = sensitive(r)
-                if why:
-                    _SENSITIVE[r.id] = why
-        _SENSITIVE.setdefault("no-secrets", "it may hold a secret")
-    return _SENSITIVE
-
-
 def _event_item(i: int, rec: dict[str, Any]) -> dict[str, Any]:
-    item = {"id": i, **rec, "repoName": report.repo_label(rec.get("repo")) if rec.get("repo") else None}
-    why = _hidden_rules().get(str(rec.get("rule")))
-    if why and item.get("snippet") and not str(item["snippet"]).startswith("[line hidden"):
-        item["snippet"] = f"[line hidden: {why}]"  # logged before agent-guard stopped storing these lines
-    return item
+    return {"id": i, **rec, "repoName": report.repo_label(rec.get("repo")) if rec.get("repo") else None}
 
 
 def known_repos(log: LogCache, limit: int = 60) -> list[dict[str, Any]]:

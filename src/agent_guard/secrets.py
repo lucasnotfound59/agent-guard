@@ -11,7 +11,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from agent_guard.checks import Finding
+from agent_guard.checks import Finding, redact_shared_lines
 from agent_guard.rules import Rule
 
 
@@ -40,7 +40,9 @@ def _to_findings(items: list[dict], rule: Rule) -> list[Finding]:
     for it in items:
         path = it.get("File") or ""
         detail = f"{rule.title} (gitleaks: {it.get('RuleID', 'secret')})"
-        found.append(Finding(rule, detail, path, it.get("StartLine"), it.get("Match") or it.get("Description")))
+        start, end = it.get("StartLine"), it.get("EndLine")
+        rows = range(start, end + 1) if isinstance(start, int) and isinstance(end, int) and end > start else ()
+        found.append(Finding(rule, detail, path, start, it.get("Match") or it.get("Description"), source_lines=rows))
     return found
 
 
@@ -55,4 +57,6 @@ def directory(root: Path, rule: Rule) -> list[Finding]:
 def merge(base: list[Finding], extra: list[Finding]) -> list[Finding]:
     """Add gitleaks findings that our regex did not already report at the same place."""
     seen = {(f.rule.id, f.path, f.line) for f in base}
+    # A duplicate start line can still contribute a longer range than the regex match.
+    redact_shared_lines(base + extra)
     return base + [f for f in extra if (f.rule.id, f.path, f.line) not in seen]
