@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `guard doctor` checks that the shared instructions contain readable text and reports their line count.
 - Warnings on the same line now share redaction, including Gitleaks matches and inline exception reasons.
   Command and commit-message warnings hide sensitive input. Dashboard search filters older records for privacy.
 - Clean work is now visible: each agent session logs a `checked` record at the end of a turn (or every 10 minutes

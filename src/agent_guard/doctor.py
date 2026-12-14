@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from agent_guard import adapters as ad
-from agent_guard import config, events, secrets, skills
+from agent_guard import config, events, messages, secrets, skills
 from agent_guard.paths import contract, expand, git_hooks_dir, guard_bin, private_terms_file, repo_root
 from agent_guard.rules import global_rules, private_terms, validate
 
@@ -115,6 +115,12 @@ def results() -> list[tuple[str, str]]:
         else ("warn", "gitleaks not installed; secret checks use built-in patterns only (brew install gitleaks)"))
 
     target = repo_root() / "global" / "AGENTS.md"
+    instructions = messages.global_instructions().strip()
+    if instructions:
+        add(("ok", f"global/AGENTS.md loaded ({len(instructions.splitlines())} lines)"))
+    else:
+        add(("fail", "global/AGENTS.md is missing, empty or unreadable. Restore it as a nonempty UTF-8 file "
+                     "so linked agents receive the shared instructions"))
     covered_bins: set[str] = set()
     covered_dirs: set[str] = set()
     for a in ad.load_all():

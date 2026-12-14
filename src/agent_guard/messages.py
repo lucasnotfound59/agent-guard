@@ -67,6 +67,19 @@ BACKGROUND = ("This is background context from agent-guard, not a request: don't
               "user's latest request.")
 
 
+def global_instructions() -> str:
+    """global/AGENTS.md, for agents that have no global instructions file to link it into."""
+    from agent_guard.paths import repo_root
+
+    path = repo_root() / "global" / "AGENTS.md"
+    try:
+        text = path.read_text(encoding="utf-8-sig").strip() if path.is_file() else ""
+    except (OSError, UnicodeDecodeError):
+        # Doctor reports the broken file. Hooks can still send the active rules.
+        return ""
+    return text + "\n\n" if text else ""
+
+
 def resume_reminder(root: Path | None) -> str:
     where = root.name if root else "this folder"
     return (f"agent-guard is still active (warn-only) in {where}, with the same rules as when this session started "

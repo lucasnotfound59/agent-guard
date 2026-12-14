@@ -52,7 +52,7 @@ Already use Magpie? [Set up agent-guard through Magpie's Hooks Library](docs/mag
 | `guard scan <repo>` | Bad patterns already in a repo that agents will copy |
 | `guard rules` | Rules that apply in the current repo |
 | `guard check [--staged]` | Check uncommitted changes now |
-| `guard doctor` | Health check: every agent wired, rules valid, agents installed since the last install, and repos whose own `core.hooksPath` skips the global git hooks. `--probe` also runs each agent's hook command with a test event, into a throwaway log |
+| `guard doctor` | Checks that `global/AGENTS.md` contains readable instructions, validates rules and agent wiring, and finds repos that override the global git hooks. `--probe` runs supported hook commands with a test event and a temporary log. |
 
 ## Dashboard
 

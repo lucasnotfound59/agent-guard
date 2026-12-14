@@ -134,6 +134,21 @@ def test_scan_reports_existing_patterns(repo):
     assert "no-hardcoded-home-path" in out and "load.py" in out
 
 
+@pytest.mark.parametrize("content", [None, b"", b" \t\n", b"\xff"])
+def test_doctor_reports_unusable_shared_instructions(reg, content):
+    from agent_guard import messages
+
+    target = reg / "global/AGENTS.md"
+    target.parent.mkdir()
+    if content is not None:
+        target.write_bytes(content)
+    assert any(level == "fail" and "global/AGENTS.md" in msg for level, msg in doctor.results())
+    assert messages.global_instructions() == ""
+    target.write_text("# Shared guidance\n")
+    assert not any(level == "fail" and "global/AGENTS.md" in msg for level, msg in doctor.results())
+    assert messages.global_instructions() == "# Shared guidance\n\n"
+
+
 def test_doctor_flags_repos_that_replace_the_global_hooks(repo, monkeypatch):
     monkeypatch.setattr(config, "load", lambda: {**config.DEFAULTS, "scan_roots": [str(repo.parent)]})
     assert doctor.local_hook_overrides() == []
