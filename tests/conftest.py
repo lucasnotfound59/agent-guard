@@ -6,10 +6,15 @@ import pytest
 
 from agent_guard.gitcmd import AGENT_ENV_HINTS
 
+GIT_LOCAL_ENV = subprocess.check_output(["git", "rev-parse", "--local-env-vars"], text=True).splitlines()
+
 
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
     """Every test gets a fake home, state dir and git global config. Nothing real is touched."""
+    # A commit hook exports the parent repository and index, even to Git run in a temporary folder.
+    for var in GIT_LOCAL_ENV:
+        monkeypatch.delenv(var, raising=False)
     home = tmp_path / "home"
     home.mkdir()
     monkeypatch.setenv("AGENT_GUARD_USER_HOME", str(home))
