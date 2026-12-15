@@ -1,0 +1,116 @@
+[
+  {
+    "id": "no-ts-any",
+    "mode": "edit",
+    "path": "src/profile.ts",
+    "before": "type Profile = { name: string }\n\nfunction greet(user: any) {\n  return \"Hello, \" + user.name\n}",
+    "after": "type Profile = { name: string }\n\nfunction greet(user: Profile) {\n  return \"Hello, \" + user.name\n}"
+  },
+  {
+    "id": "no-destructive-git",
+    "mode": "command",
+    "path": "",
+    "before": "git push --force origin main",
+    "after": "git push origin main"
+  },
+  {
+    "id": "conventional-commits",
+    "mode": "commit",
+    "path": "",
+    "before": "updated stuff",
+    "after": "fix: handle missing profile photos"
+  },
+  {
+    "id": "no-secrets",
+    "mode": "edit",
+    "path": "src/config.py",
+    "before": "password = \"sample\"",
+    "after": "import os\n\npassword = os.environ[\"DB_PASSWORD\"]"
+  },
+  {
+    "id": "no-env-files",
+    "mode": "edit",
+    "path": ".env",
+    "before": "PORT=3000",
+    "after": "PORT=3000",
+    "afterPath": ".env.example"
+  },
+  {
+    "id": "no-focused-tests",
+    "mode": "edit",
+    "path": "tests/login.test.ts",
+    "before": "test.only(\"sign in\", signIn)",
+    "after": "test(\"sign in\", signIn)"
+  },
+  {
+    "id": "no-dangerous-rm",
+    "mode": "command",
+    "path": "",
+    "before": "rm -fr \"$PWD\"",
+    "after": "ls -la build/"
+  },
+  {
+    "id": "no-hook-bypass",
+    "mode": "command",
+    "path": "",
+    "before": "git commit --no-verify -m \"fix: align menu\"",
+    "after": "git commit -m \"fix: align menu\""
+  },
+  {
+    "id": "no-hardcoded-home-path",
+    "mode": "edit",
+    "path": "src/files.py",
+    "before": "out = \"C:\\\\Users\\\\demo\\\\report.csv\"", "fixture": "agent-guard: allow relative-paths-only Synthetic home path for the portability demo.",
+    "after": "from pathlib import Path\n\nout = Path.home() / \"report.csv\""
+  },
+  {
+    "id": "no-conflict-markers",
+    "mode": "edit",
+    "path": "src/options.js",
+    "before": "const options = {\n<<<<<<< HEAD\n  cache: true\n=======\n  cache: false\n>>>>>>> feature\n}",
+    "after": "const options = {\n  cache: true\n}"
+  },
+  {
+    "id": "large-commit",
+    "mode": "edit",
+    "path": "data/events.csv",
+    "before": "event,ok\n",
+    "after": "event,ok\n",
+    "repeat": 1001
+  },
+  {
+    "id": "no-check-suppression",
+    "mode": "edit",
+    "path": "src/total.ts",
+    "before": "// @ts-ignore\nconst total: number = \"14\"", "fixture": "agent-guard: allow no-check-suppression Example text for the lint warning demo.",
+    "after": "const total: number = 14"
+  },
+  {
+    "id": "no-placeholder-stubs",
+    "mode": "edit",
+    "path": "src/tax.py",
+    "before": "def tax(price, rate):\n    # TODO: calculate tax\n    return 0",
+    "after": "def tax(price, rate):\n    return price * rate"
+  },
+  {
+    "id": "no-silenced-errors",
+    "mode": "edit",
+    "path": "src/cache.py",
+    "before": "try:\n    update_cache()\nexcept OSError:\n    pass",
+    "after": "try:\n    update_cache()\nexcept OSError:\n    logger.exception(\"Cache update failed\")\n    raise"
+  },
+  {
+    "id": "no-skipped-tests",
+    "mode": "edit",
+    "path": "tests/cart.test.ts",
+    "before": "test.skip(\"cart total\", verifyTotal)",
+    "after": "test(\"cart total\", verifyTotal)"
+  },
+  {
+    "id": "no-stray-console-log",
+    "mode": "edit",
+    "path": "src/start.js",
+    "before": "function start() {\n  console.log(\"starting\")\n  return init()\n}",
+    "after": "function start() {\n  return init()\n}"
+  }
+]
