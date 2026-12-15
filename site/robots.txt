@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://agentguard.lucasxl.com/sitemap.xml

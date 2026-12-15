@@ -166,6 +166,8 @@ skills/              your own skills, shared to every agent
 src/agent_guard/     engine (Python, PyYAML only); hookio/ has one module per hook dialect; dashboard/ is the web UI
 git-hooks/           the global git hook dispatcher
 templates/           OpenCode plugin
+npm/                 launcher, registry metadata and npm guide
+site/                public static site for agentguard.lucasxl.com
 tests/               pytest; tests never touch your real home, state or git config
 ```
 

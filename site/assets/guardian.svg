@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 132" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+<title id="title">A floating pixel robot holding a blue shield with a white check mark</title>
+<style>
+.ink{fill:#101c43}.ink2{fill:#223666}.ice{fill:#aecaff}.sky{fill:#daeaff}.blue{fill:#305aff}.royal{fill:#1b33be}.light{fill:#6e9aff}.white{fill:#fff}.mint{fill:#65f5fa}.gold{fill:#ffb527}
+.floating{animation:float 5s ease-in-out infinite}.glint{animation:shine 3s steps(2) infinite}.late{animation-delay:-1.6s}.eyes{transform-origin:69px 50px;animation:blink 6s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes blink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.12)}}
+@keyframes shine{0%,100%{opacity:.54}45%,75%{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<path id="star" d="M-1-5h2v3h1v1h3v2H2v1H1v3h-2V2h-1V1h-3v-2h3v-1h1Z"/>
+<path id="bolt" d="M0 0h2v2H0z"/>
+<pattern id="dots" width="2" height="2" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0zM1 1h1v1H1z" fill="#a6c5ff"/></pattern>
+</defs>
+<!-- suspended bits of syntax -->
+<g class="light">
+<path d="M18 21h4v2h-3v5h-2v2h2v5h3v2h-4v-1h-2v-5h-2v-4h2v-5h2zm9 0h4v1h2v5h2v4h-2v5h-2v1h-4v-2h3v-5h2v-2h-2v-5h-3z"/>
+<path d="M136 69h2v2h-2v2h-2v2h2v2h2v2h-3v-1h-2v-2h-2v-4h2v-2h3zm17 0h-2v2h2v2h2v2h-2v2h-2v2h3v-1h2v-2h2v-4h-2v-2h-3zm-7-3h3v4h-2v5h-2v5h-2v3h-3v-4h2v-5h2v-5h2z"/>
+</g>
+<g class="glint"><use href="#star" x="137" y="29" class="blue"/><use href="#star" x="10" y="64" class="ice"/><use href="#star" x="126" y="107" class="gold"/></g>
+<g class="glint late"><use href="#star" x="50" y="10" class="gold"/><use href="#star" x="15" y="99" class="light"/><path class="ice" d="M39 15h2v2h-2zm109 25h3v3h-3zM6 40h3v3H6zm124 54h2v2h-2zM38 51h2v2h-2z"/></g>
+<path fill="#e0ebff" d="M39 121h13v-2h52v2h14v2h-7v2H57v-1H42v-1h-3z"/>
+<path class="ice" d="M53 122h11v-1h31v1h11v1H53z"/>
+<g class="floating">
+<!-- antenna -->
+<path class="ink" d="M97 29V13h-3V7h2V5h3V3h6v2h3v2h2v7h-2v2h-3v13z"/>
+<path class="light" d="M100 16h2v9h-2z"/>
+<path class="gold" d="M97 8h2V6h6v2h2v5h-2v1h-6v-1h-2z"/>
+<path class="white" d="M99 8h3v3h-3z"/><path fill="#ff7624" d="M104 10h3v3h-2v1h-5v-2h4z"/>
+<!-- thruster feet -->
+<path class="ink" d="M57 91h20v11h-2v6h-3v3H56v-2h-3v-5h1v-8h3zm27 1h21v5h3v8h-2v5h-3v2H88v-2h-3v-4h-2V96h1z"/>
+<path class="royal" d="M57 99h16v5h-3v4H57v-2h-1v-4h1zm30-1h15v2h3v5h-2v3H90v-2h-3z"/>
+<path class="light" d="M58 101h10v2h-2v3h-9v-2h1zm30 0h12v4h-9v-1h-3z"/>
+<path class="white" d="M58 101h5v2h-5zm31 0h6v2h-6z"/>
+<path class="ice" d="M57 113h2v3h-2zm4 0h6v2h-6zm30 1h3v3h-3zm6 0h4v2h-4z"/>
+<!-- right shoulder and hand -->
+<path class="ink" d="M100 67h12v2h6v4h4v5h3v10h-2v7h-4v3h-12v-2h-4v-5h-3z"/>
+<path class="blue" d="M105 72h9v2h4v4h3v4h-3v-2h-8v3h-5z"/>
+<path class="light" d="M109 72h5v2h4v2h-8z"/>
+<path class="sky" d="M111 83h7v2h3v5h-2v3h-3v2h-6v-2h-3v-6h4z"/>
+<path class="white" d="M111 83h6v3h-5v5h-5v-4h4z"/>
+<path class="ice" d="M118 86h3v4h-2v3h-3v2h-5v-3h4v-2h3z"/>
+<path class="ink2" d="M112 89h2v4h-2zm5-2h2v3h-2z"/>
+<!-- torso -->
+<path class="ink" d="M53 65h52v6h4v23h-3v5h-5v3H58v-4h-5v-5h-3V72h3z"/>
+<path class="ice" d="M56 73h48v5h2v13h-3v5h-5v3H61v-4h-5z"/>
+<path class="sky" d="M56 76h39v6h4v11h-4v4H62v-5h-6z"/>
+<path class="white" d="M58 80h33v4h4v8h-6v3H58z"/>
+<path class="ink" d="M73 82h17v9H73z"/><path class="blue" d="M75 84h8v5h-8z"/><path class="mint" d="M76 85h5v2h-5z"/><path class="gold" d="M85 84h3v5h-3z"/>
+<path class="ink2" d="M96 84h2v6h-2zm4-1h2v6h-2z"/>
+<path class="blue" d="M70 96h25v3H70z"/>
+<!-- outer helmet -->
+<path class="ink" d="M57 19h42v2h9v3h6v4h4v6h3v8h4v3h2v16h-2v4h-6v4h-4v5h-7v3h-9v2H57v-2h-9v-3h-6v-4h-4v-5h-5v-4h-2V45h2v-3h5V33h3v-5h4v-4h5v-3h7z"/>
+<path class="royal" d="M34 47h7v15h-5v-3h-2z"/>
+<path class="light" d="M34 47h5v5h-5z"/>
+<path class="ice" d="M57 22h42v2h8v3h5v4h3v5h3v28h-3v4h-4v4h-5v2h-9v2H57v-2h-7v-3h-5v-4h-4V34h3v-5h4v-3h5v-2h4z"/>
+<path class="sky" d="M57 22h37v2h7v3h5v5h3v6h2v27h-3v5h-8v3H55v-2h-6v-4h-5V35h2v-5h4v-4h4v-2h3z"/>
+<path class="white" d="M57 22h34v2h7v3h5v5h3v9H47v5h-5V34h3v-5h4v-3h4v-2h4zM49 65h49v4h-6v3H56v-2h-7z"/>
+<path class="blue" d="M76 22h15v2h6v3h4v5H86v-3h-3v-3h-4v-2h-3z"/>
+<path class="light" d="M79 22h10v2h5v3h4v2H87v-3h-4v-2h-4z"/>
+<path class="ink2" d="M98 27h3v3h3v4h-3v-3h-3zM49 30h5v2h-5z"/>
+<path class="blue" d="M112 34h3v5h2v6h-4v-5h-1zM111 64h7v3h-4v3h-4v2h-5v-3h3v-2h3z"/>
+<path class="ink" d="M114 42h10v3h1v16h-3v3h-10V45h2z"/><path class="blue" d="M116 45h6v14h-2v2h-5V48h1z"/><path class="light" d="M116 45h5v3h-3v10h-3V48h1z"/>
+<!-- face -->
+<path class="ice" d="M50 33h46v2h5v3h4v4h3v18h-3v5h-5v3H52v-3h-5v-4h-3V41h2v-5h4z"/>
+<path class="ink" d="M52 35h43v2h5v3h3v4h2v14h-2v4h-4v3H51v-2h-4v-4h-2V43h2v-5h5z"/>
+<path class="ink2" d="M52 38h41v2h5v3h3v4H51v11h-3V44h2v-3h2z"/>
+<path fill="#0b1733" d="M55 42h39v2h5v4h2v9h-2v3H55v-2h-3V46h3z"/>
+<path fill="#42598c" d="M52 40h7v2h-5v3h-3v-3h1zm10 0h5v2h-5z"/>
+<g class="eyes"><path fill="#1b9fd9" d="M60 46h6v2h2v9h-2v2h-6v-2h-2v-9h2zm23 0h6v2h2v9h-2v2h-6v-2h-2v-9h2z"/>
+<path class="mint" d="M60 46h6v11h-6zm23 0h6v11h-6z"/>
+<path class="white" d="M60 46h4v3h-4zm23 0h4v3h-4z"/></g>
+<path class="light" d="M69 71h16v2H69zM55 66h6v2h-6z"/>
+<path class="ink2" d="M98 69h3v2h-3zm5-2h3v2h-3z"/>
+<!-- shield -->
+<path class="ink" d="M39 62h9v2h6v2h6v2h6v2h5v18h-2v7h-3v5h-4v5h-5v4h-5v3h-5v3h-7v-2h-4v-3h-5v-4h-4v-5h-4v-6h-3v-8h-2V70h5v-2h5v-2h6v-2h5z"/>
+<path class="light" d="M40 65h7v2h6v2h6v2h6v2h3v14h-2v6h-3v6h-4v4h-5v4h-5v2h-4v3h-4v-2h-3v-3h-5v-3h-4v-5h-3v-6h-3v-7h-2V73h4v-2h5v-2h5v-2h5z"/>
+<path class="sky" d="M40 65h7v2h6v2h6v2h6v2h3v3h-6v-3h-6v-2h-6v-2H40v1h-6v2h-5v2h-5v13h-3V73h4v-2h5v-2h5v-2h5z"/>
+<path class="royal" d="M41 69h6v2h6v2h6v2h5v11h-2v6h-3v6h-4v4h-5v3h-4v3h-4v-2h-4v-3h-4v-4h-4v-5h-3v-6h-2V76h4v-2h6v-3h6z"/>
+<path class="blue" d="M41 69h6v2h6v2h6v2h4v8h-2v6h-3v5h-4v4h-5v3h-6v3h-4v-3h-5v-4h-4v-5h-3v-5h-2V76h4v-2h6v-3h6z"/>
+<path class="light" d="M39 73h4v2h-4v2h-6v2h-4v-2h3v-2h7z"/>
+<path class="royal" d="M36 88h3v3h3v-3h3v-3h3v-3h3v-3h4v2h3v4h-3v3h-3v3h-3v3h-3v3h-7v-3h-3v-3h-3v-3h3z"/>
+<path class="white" d="M52 78h4v5h-3v3h-3v3h-3v3h-3v3h-5v-3h-3v-3h-3v-4h5v3h3v1h1v-2h2v-3h3v-3h3v-3z"/>
+</g>
+</svg>
