@@ -22,7 +22,32 @@ agent, it can turn the correction into a rule proposal, and you approve it once 
 | Secret scanning | [gitleaks](https://github.com/gitleaks/gitleaks) at commit time, built-in patterns on every edit | keys, tokens, private keys |
 | FTC repos | runs FTC-Knowledge-Bank's `project.py check` at commit time when a repo is integrated | FTC rule checks become automatic instead of optional |
 
-## Install
+## Try it from npm
+
+On macOS or Linux with Node.js 18+, Git and Python 3.11+, try a check without changing your agent or Git settings.
+
+```sh
+npx @lucasnotfound59/agent-guard check --message "updated stuff"
+```
+
+For regular use, run `npm install -g @lucasnotfound59/agent-guard`, then `agent-guard check` in a repository.
+See the [npm guide](npm/README.md) for optional machine-wide setup and removal, or [try the examples](https://agentguard.lucasxl.com/).
+The npm distribution includes the approved rules and the agent-guard skill. Other repo skills and pending proposals stay out of the package.
+
+### Building the npm tarball
+
+Use a clean checkout with Python 3.11+ and PyYAML 6.0.3 in your build environment. This packages the
+portable Python implementation of PyYAML with its license. No Python package manager runs on end-user machines.
+
+```sh
+python3 scripts/pack_npm.py --out dist
+python3 scripts/test_npm.py dist/*.tgz
+```
+
+The smoke test installs the archive offline in a temporary home, checks a sample repository, installs
+and removes the integrations there, and verifies that the launcher works after npm's files move.
+
+## Install from source
 
 ```bash
 ./install.sh          # private Python runtime (uv), gitleaks (Homebrew), then `guard install`

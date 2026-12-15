@@ -1,0 +1,13 @@
+{
+  "name": "@lucasnotfound59/agent-guard",
+  "description": "One local rulebook for AI coding agents. Check edits, shell commands and Git commits, and review warnings in a private dashboard.",
+  "bin": { "agent-guard": "bin/agent-guard.cjs" },
+  "engines": { "node": ">=18" },
+  "os": ["darwin", "linux"],
+  "license": "UNLICENSED",
+  "repository": { "type": "git", "url": "git+https://github.com/lucasnotfound59/agent-guard.git" },
+  "bugs": { "url": "https://github.com/lucasnotfound59/agent-guard/issues" },
+  "homepage": "https://agentguard.lucasxl.com/",
+  "keywords": ["cli", "ai-agents", "codex", "claude-code", "git-hooks", "code-review", "developer-tools"],
+  "publishConfig": { "registry": "https://registry.npmjs.org/", "access": "public" }
+}

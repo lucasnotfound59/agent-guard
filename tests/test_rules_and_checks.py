@@ -1,5 +1,8 @@
+import json
+
 import pytest
 
+from agent_guard import cli
 from agent_guard.checks import active, check_command, check_commit_message, check_files
 from agent_guard.diff import FileDiff
 from agent_guard.rules import active_rules, global_rules, path_matches, validate
@@ -13,6 +16,15 @@ def flagged(rule_id: str, path: str, line: str) -> bool:
     rule = rules_by_id()[rule_id]
     fd = FileDiff(path=path, added=[(1, line)])
     return bool(active(check_files([rule], [fd])))
+
+
+def test_rules_json_handles_yaml_dates(capsys):
+    assert cli.main(["rules", "--json"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert any(row["id"] == "no-secrets" for row in rows)
+    for row in rows:
+        if "approved_at" in row.get("source", {}):
+            assert isinstance(row["source"]["approved_at"], str)
 
 
 def test_every_shipped_rule_is_valid():

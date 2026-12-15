@@ -24,7 +24,9 @@ def _cmd_rules(a: argparse.Namespace) -> int:
         return 0
     rules, project = active_rules(a.path)
     if a.json:
-        print(json.dumps([r.to_dict() | {"origin": r.origin} for r in rules], indent=2, ensure_ascii=False))
+        # Unquoted approval dates in YAML are datetime.date objects.
+        rows = [r.to_dict() | {"origin": r.origin} for r in rules]
+        print(json.dumps(rows, indent=2, ensure_ascii=False, default=str))
         return 0
     if a.brief:
         print(messages.rules_summary(rules, project.root, project.disabled))
