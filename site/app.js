@@ -6,10 +6,14 @@ const menu = one('#menu');
 function showMenu(open) {
   one('#nav-links').classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
+  if (open) one('#nav-links a').focus({ preventScroll: true });
 }
 menu.addEventListener('click', () => showMenu(menu.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('click', e => {
   if (!menu.contains(e.target)) showMenu(false);
+});
+document.addEventListener('focusin', e => {
+  if (!e.target.closest('nav')) showMenu(false);
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
@@ -44,44 +48,19 @@ for (const button of all('.copy')) {
   });
 }
 
-// Fixed samples only. The browser never evaluates code or sends a command.
-const examples = {
-  edit: ['src/profile.ts', 'const profile: any = getProfile()', 'const profile: Profile = getProfile()',
-    'no-ts-any', 'Give the profile a type so the editor can catch missing fields.',
-    'Profile now tells TypeScript which fields to expect.'],
-  command: ['terminal', 'git push --force origin main', 'git push origin main',
-    'no-destructive-git', 'A force push can overwrite shared history. Try a normal push first.',
-    'A normal push lets Git check for new commits on the remote.'],
-  commit: ['commit message', 'updated stuff', 'fix: handle missing profile photos',
-    'conventional-commits', 'Add a type and describe what changed so the commit is easier to find.',
-    'The subject now identifies a bug fix and describes its effect.']
-};
-let selected = 'edit';
-let fixed = false;
-function renderSample() {
-  const [file, before, after, rule, reason, solution] = examples[selected];
-  one('#filename').textContent = file;
-  one('#sample').dataset.mode = selected;
-  one('#sample code').textContent = fixed ? after : before;
-  one('#finding').classList.toggle('clean', fixed);
-  one('#warning').textContent = fixed ? 'Check passed' : rule;
-  one('#status-icon').textContent = fixed ? '✓' : '!';
-  one('#suggestion').textContent = fixed ? solution : reason;
-  one('#check-state').textContent = (fixed ? '0 warnings' : '1 warning') + ' · 0 blocked';
-  one('#toggle-fix').textContent = fixed ? 'Reset ↺' : 'Show fix →';
+// Highlight the section currently below the sticky header.
+const navLinks = all('.links a[href^="#"]');
+function updateSection() {
+  const top = Math.max(128, innerHeight * .28);
+  const current = navLinks.filter(a => one(a.hash).getBoundingClientRect().top <= top).pop();
+  for (const a of navLinks) {
+    if (a === current) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  }
 }
-for (const button of all('[data-example]')) {
-  button.addEventListener('click', () => {
-    selected = button.dataset.example;
-    for (const b of all('[data-example]')) b.setAttribute('aria-pressed', String(b === button));
-    fixed = false;
-    renderSample();
-  });
-}
-one('#toggle-fix').addEventListener('click', () => {
-  fixed = !fixed;
-  renderSample();
-});
+addEventListener('scroll', updateSection, { passive: true });
+addEventListener('resize', updateSection);
+updateSection();
 
 const rules = [
   ['no-secrets','hard','code','Secrets in new code',
@@ -133,6 +112,8 @@ const rules = [
     'Temporary console output clutters logs and can expose internal data.',
     'Remove debugging calls or use the project logger at an appropriate level.']
 ];
+const guide = new Map(rules.map(([id, severity, category, title, why, fix]) =>
+  [id, { severity, category, title, why, fix }]));
 const list = one('#rule-list');
 const search = one('#search');
 const more = one('#more');
@@ -147,6 +128,7 @@ function element(tag, text = '', className = '') {
 }
 const entries = rules.map(([id, severity, category, title, why, fix]) => {
   const row = element('details');
+  row.id = 'rule-' + id;
   const header = element('summary');
   header.append(element('code', id), element('span', title, 'rule-title'), element('span', severity, 'tag ' + severity));
   const description = element('div', '', 'rule-body');
@@ -155,13 +137,20 @@ const entries = rules.map(([id, severity, category, title, why, fix]) => {
     p.append(element('b', label), content);
     description.append(p);
   }
-  row.append(header, description);
-  return {row, category, text: row.textContent.toLowerCase()};
+  const actions = element('div', '', 'rule-actions');
+  const sample = element('a', 'Try in playground →');
+  sample.href = '#playground';
+  sample.dataset.sample = id;
+  const source = element('a', 'View YAML ↗');
+  source.href = 'https://github.com/lucasnotfound59/agent-guard/blob/main/rules/active/' + id + '.yaml';
+  actions.append(sample, source);
+  row.append(header, description, actions);
+  return {row, category, text: [id, title, severity, why, fix].join(' ').toLowerCase()};
 });
 list.replaceChildren(...entries.map(e => e.row));
 function filter() {
   const query = search.value.trim().toLowerCase();
-  const limit = group === 'all' && !query && !expanded ? 5 : Infinity;
+  const limit = group === 'all' && !query && !expanded ? 6 : Infinity;
   let count = 0;
   for (const entry of entries) {
     const match = (group === 'all' || entry.category === group) && entry.text.includes(query);
@@ -171,7 +160,7 @@ function filter() {
   }
   one('.empty').hidden = count !== 0;
   one('#count').textContent = count + (count === 1 ? ' rule' : ' rules') + ' found';
-  more.hidden = group !== 'all' || !!query || count <= 5;
+  more.hidden = group !== 'all' || !!query || count <= 6;
   more.textContent = expanded ? 'Show fewer rules ↑' : 'Show all ' + count + ' rules ↓';
   more.setAttribute('aria-expanded', String(expanded));
 }
@@ -194,3 +183,19 @@ more.addEventListener('click', () => {
   if (!expanded) one('#rules').scrollIntoView();
 });
 filter();
+
+function revealRule() {
+  const id = location.hash.slice(1);
+  if (!id.startsWith('rule-')) return;
+  const match = entries.find(entry => entry.row.id === id);
+  if (!match) return;
+  search.value = '';
+  setGroup('all');
+  expanded = true;
+  filter();
+  match.row.open = true;
+  match.row.querySelector('summary').focus({ preventScroll: true });
+  match.row.scrollIntoView({ block: 'center' });
+}
+addEventListener('hashchange', revealRule);
+revealRule();

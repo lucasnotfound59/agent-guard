@@ -8,16 +8,22 @@
   <meta name="description" content="Check AI-generated edits, shell commands and commits against the same local rules. Get a warning and a fix while you work.">
   <link rel="canonical" href="https://agentguard.lucasxl.com/">
   <meta property="og:title" content="agent-guard — One rulebook. Every agent.">
-  <meta property="og:description" content="Local, warn-only checks for your AI coding agents. Try examples or install the CLI with npm.">
+  <meta property="og:description" content="Local, warn-only checks for your AI coding agents. Try live checks in your browser or install the CLI with npm.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agentguard.lucasxl.com/">
   <meta property="og:image" content="https://agentguard.lucasxl.com/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Agent Guard, a pixel robot holding a blue shield with a check mark">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="playground.css">
   <script defer src="app.js"></script>
+  <script defer src="playground.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -30,27 +36,33 @@
         <a href="#setup">Quick start</a>
         <a href="https://github.com/lucasnotfound59/agent-guard#readme">Docs <span class="external" aria-hidden="true">↗</span></a>
       </div>
-      <a class="github" href="https://github.com/lucasnotfound59/agent-guard"><img src="assets/marks/github.svg" width="20" height="20" alt="">GitHub</a>
+      <button id="theme" type="button" aria-label="Switch color theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 13.1A9 9 0 0 1 10.9 3.3a9 9 0 1 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+      </button>
+      <a class="github" aria-label="GitHub repository" href="https://github.com/lucasnotfound59/agent-guard"><img src="assets/marks/github.svg" width="20" height="20" alt="">GitHub <span aria-hidden="true">↗</span></a>
       <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false"><span></span><span></span></button>
     </nav>
   </header>
   <main id="main">
     <section class="intro">
+      <div class="horizon" aria-hidden="true"></div>
       <div class="wrap hero">
         <div class="pitch">
           <a class="release" href="https://www.npmjs.com/package/@lucasnotfound59/agent-guard"><span class="signal"></span> v1.1.0 <span class="cut"></span> Available on npm <span aria-hidden="true">↗</span></a>
           <h1>One rulebook.<br><em>Every agent.</em></h1>
-          <p>Keep your AI coding agents on the same page. Get local warnings and suggested fixes for code changes, shell commands, and commits.</p>
+          <p>Catch risky commands, exposed secrets, and code issues across your AI coding tools. Checks run locally and never block your work.</p>
           <div class="command main-cmd">
             <code>npm i -g @lucasnotfound59/agent-guard</code>
             <button type="button" class="copy" aria-label="Copy npm install command"></button>
           </div>
           <div class="cta">
             <a href="#setup" class="primary">Get started <span aria-hidden="true">→</span></a>
-            <a href="#playground" class="play"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 6.5 14 10l-6 3.5Z" fill="currentColor"/></svg>Try the demo</a>
+            <a href="#playground" class="play"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 6.5 14 10l-6 3.5Z" fill="currentColor"/></svg>Live playground</a>
           </div>
         </div>
         <div class="art">
+          <div class="stars" aria-hidden="true"></div>
           <img src="assets/guardian.svg" alt="A friendly pixel robot carrying a blue shield with a check mark" fetchpriority="high" width="574" height="462">
         </div>
       </div>
@@ -58,43 +70,76 @@
     <section class="compat" aria-label="Coding agents with hooks">
       <div class="wrap agent-row">
         <span class="small">Works with</span>
-        <span><img src="assets/marks/claude.svg" alt="">Claude Code</span>
-        <span><img src="assets/marks/codex.svg" alt="">Codex</span>
+        <span><img class="color" src="assets/marks/claude.svg?v=2" alt="">Claude Code</span>
+        <span><img class="color" src="assets/marks/codex.svg?v=2" alt="">Codex</span>
         <span><img src="assets/marks/cursor.svg" alt="">Cursor</span>
-        <span><img src="assets/marks/gemini.svg" alt="">Gemini CLI</span>
+        <span><img class="color" src="assets/marks/gemini.svg?v=2" alt="">Gemini CLI</span>
         <span><img src="assets/marks/githubcopilot.svg" alt="">Copilot</span>
         <span><img src="assets/marks/opencode.svg" alt="">OpenCode</span>
       </div>
     </section>
-    <section id="playground" class="wrap section demo">
-      <div class="intro-copy">
-        <div class="small label">Playground</div>
-        <h2>See what gets flagged.</h2>
-        <p>Pick an example to see the rule and its fix. Agent-guard warns without blocking your work.</p>
-        <div class="tabs" role="group" aria-label="Choose a sample check">
-          <button data-example="edit" aria-pressed="true">Code edit</button>
-          <button data-example="command" aria-pressed="false">Shell command</button>
-          <button data-example="commit" aria-pressed="false">Commit</button>
+    <section id="playground" class="wrap section demo" aria-labelledby="play-title">
+      <div class="small label">Live playground</div>
+      <div class="section-head">
+        <div>
+          <h2 id="play-title" tabindex="-1">Try a check.</h2>
+          <p class="lead">Edit a sample or type your own. The results update as you go.</p>
         </div>
-        <p class="note">These examples stay in the browser. No commands run.</p>
+        <div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Input stays in this tab</div>
       </div>
-      <div class="terminal">
-        <div class="term-head"><i></i><i></i><i></i><span id="filename">src/profile.ts</span><span aria-hidden="true"> &gt;_</span></div>
-        <div class="term-screen" aria-live="polite">
-          <pre id="sample"><code>const profile: any = getProfile()</code></pre>
-          <div class="finding" id="finding">
-            <div><span id="status-icon" aria-hidden="true">!</span><strong id="warning">no-ts-any</strong></div>
-            <p id="suggestion">Give the profile a type so the editor can catch missing fields.</p>
+      <div class="workbench" id="workbench">
+        <div class="demo-nav">
+          <div class="modes" role="group" aria-label="Check type">
+            <button data-example="edit" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code</button>
+            <button data-example="command" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h7"/></svg>Command</button>
+            <button data-example="commit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 12h5m10 0h5"/></svg>Commit</button>
+          </div>
+          <button id="reset-example" title="Reset example" aria-label="Reset example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M4 10a8 8 0 1 1 2 8"/></svg><span>Reset</span></button>
+        </div>
+        <div class="work-grid">
+          <div class="editor">
+            <div class="editor-top">
+              <label id="file-control">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H5v18h14V9zm0 0v6h6"/></svg>
+                <input id="filename" aria-label="File path to check" value="src/profile.ts" maxlength="180" placeholder="File path" autocomplete="off" spellcheck="false">
+                <svg class="pencil" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15 16 3l5 5L9 20l-6 1zm9-9 5 5"/></svg>
+              </label>
+              <span id="input-type" hidden></span>
+              <div class="editor-actions">
+                <button type="button" id="draft" hidden>Restore draft</button>
+                <button type="button" id="clear">Clear</button>
+              </div>
+            </div>
+            <div class="editor-area">
+              <pre id="gutter" aria-hidden="true"></pre>
+              <pre id="syntax" aria-hidden="true"></pre>
+              <textarea id="sample" rows="6" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" maxlength="12000" wrap="off" aria-label="Code to check" aria-describedby="scope" placeholder="Type a code snippet here…"></textarea>
+            </div>
+            <div class="editor-foot">
+              <span id="cursor">Ln 1, Col 1</span>
+              <span id="language">TypeScript</span>
+            </div>
+          </div>
+          <div class="inspection">
+            <div class="result-head">
+              <h3>Results</h3>
+              <span id="check-state" role="status">Loading rules…</span>
+            </div>
+            <div id="findings"></div>
+            <div class="result-actions">
+              <button id="toggle-fix" class="primary" hidden>Apply example fix</button>
+              <span id="advisory">Warn only</span>
+            </div>
           </div>
         </div>
-        <div class="term-bottom"><span id="check-state">1 warning · 0 blocked</span><button id="toggle-fix">Show fix <span aria-hidden="true">→</span></button></div>
       </div>
+      <p id="scope">Checks the built-in patterns against one file, command, or commit message. Nothing runs. Use the CLI for your project settings and full Git diff.</p>
     </section>
     <section id="rules" class="library">
       <div class="wrap section">
-        <div class="small label">Rulebook</div>
-        <h2>Explore the built-in rules.</h2>
-        <p class="lead">Open a rule to see what it catches. Both hard and soft rules warn without blocking.</p>
+        <div class="small label">16 built-in checks</div>
+        <h2>The rulebook.</h2>
+        <p class="lead">Find a rule, see why it matters, and try it in the playground.</p>
         <div class="filters">
           <div class="tabs" role="group" aria-label="Filter by rule type" id="filters">
             <button data-group="all" aria-pressed="true">All <span id="all-count">16</span></button>
@@ -104,6 +149,7 @@
           </div>
           <label class="search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="1.6"/></svg><input id="search" type="search" aria-label="Search rules" placeholder="Search rules" autocomplete="off"></label>
         </div>
+        <div class="rule-guide"><span><i class="hard-dot"></i>Hard · needs attention</span><span><i class="soft-dot"></i>Soft · recommended practice</span></div>
         <div id="rule-list"><a href="https://github.com/lucasnotfound59/agent-guard/tree/main/rules/active">Browse the active rule files on GitHub ↗</a></div>
         <p class="empty" hidden>No rules match. <button id="reset">Clear filters</button></p>
         <span class="sr" id="count" aria-live="polite"></span>
@@ -113,16 +159,16 @@
     <section class="wrap section setup" id="setup">
       <div class="intro-copy">
         <div class="small label">Quick start</div>
-        <h2>Run your first check.</h2>
+        <h2>From npm to your repo.</h2>
         <p>Use the CLI on macOS or Linux with Node.js 18+, Python 3.11+, and Git. PyYAML comes in the package.</p>
-        <p>Try it once with npx, or install it globally to use it in any repository.</p>
+        <p>Start with a one-off check. Enable hooks separately when you’re ready.</p>
         <a class="text-link" href="https://www.npmjs.com/package/@lucasnotfound59/agent-guard">View on npm <span aria-hidden="true">↗</span></a>
       </div>
       <div class="steps">
         <div class="step">
           <h3>Try a sample commit message</h3>
           <div class="command"><code>npx @lucasnotfound59/agent-guard check --message "updated stuff"</code><button class="copy" aria-label="Copy npx sample command"></button></div>
-          <p>This checks the text only. It won't create a commit.</p>
+          <p>This checks the text only. It won’t create a commit.</p>
         </div>
         <div class="step">
           <h3>Install the CLI and check your repo</h3>

@@ -47,6 +47,16 @@ python3 scripts/test_npm.py dist/*.tgz
 The smoke test installs the archive offline in a temporary home, checks a sample repository, installs
 and removes the integrations there, and verifies that the launcher works after npm's files move.
 
+## Browser playground
+
+The [live playground](https://agentguard.lucasxl.com/#playground) checks a single file, command or commit
+message in a browser worker. It never executes a command. Drafts stay in memory, and only the selected
+theme is saved. Use the CLI to check a full diff with local project rules and private terms.
+
+Serve the static site with `python3 -m http.server --bind 127.0.0.1 --directory site`. When the published
+rules change, run `python3 scripts/site_rules.py` to refresh the browser patterns. The site tests compare
+the examples and fixes in `site/examples.json` against both the CLI and the browser checker.
+
 ## Install from source
 
 ```bash
