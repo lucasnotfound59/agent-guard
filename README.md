@@ -56,6 +56,8 @@ theme is saved. Use the CLI to check a full diff with local project rules and pr
 Serve the static site with `python3 -m http.server --bind 127.0.0.1 --directory site`. When the published
 rules change, run `python3 scripts/site_rules.py` to refresh the browser patterns. The site tests compare
 the examples and fixes in `site/examples.json` against both the CLI and the browser checker.
+After editing site scripts, styles or rule data, run `python3 scripts/site_assets.py` to refresh the URLs
+so returning visitors receive the matching files.
 
 ## Install from source
 

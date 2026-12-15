@@ -19,11 +19,11 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="playground.css">
-  <script defer src="app.js"></script>
-  <script defer src="playground.js"></script>
+  <script src="theme.js?v=6baccf68a262"></script>
+  <link rel="stylesheet" href="styles.css?v=9bd9f125f960">
+  <link rel="stylesheet" href="playground.css?v=642d2cf63251">
+  <script defer src="app.js?v=719fd9bdd37b"></script>
+  <script defer src="playground.js?v=f5d52c957915"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -36,9 +36,15 @@
         <a href="#setup">Quick start</a>
         <a href="https://github.com/lucasnotfound59/agent-guard#readme">Docs <span class="external" aria-hidden="true">↗</span></a>
       </div>
-      <button id="theme" type="button" aria-label="Switch color theme">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 13.1A9 9 0 0 1 10.9 3.3a9 9 0 1 0 9.8 9.8Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+      <button id="theme" type="button" aria-label="Switch to dark theme">
+        <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.8 14a9 9 0 0 1-10.9-11A9.6 9.6 0 1 0 21 14Z"/>
+        </svg>
+        <svg class="sun" width="20" height="20" viewBox="0 0 24 24" display="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="currentColor"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>
+        </svg>
+        <span>Dark</span>
       </button>
       <a class="github" aria-label="GitHub repository" href="https://github.com/lucasnotfound59/agent-guard"><img src="assets/marks/github.svg" width="20" height="20" alt="">GitHub <span aria-hidden="true">↗</span></a>
       <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false"><span></span><span></span></button>

@@ -26,6 +26,10 @@ def test_site_matches_distribution():
     assert sorted(entries) == sorted(expected)
 
 
+def test_browser_asset_urls_are_current():
+    subprocess.run([sys.executable, "scripts/site_assets.py", "--check"], cwd=repo_root(), check=True)
+
+
 def test_browser_pattern_export_is_current():
     subprocess.run([sys.executable, "scripts/site_rules.py", "--check"], cwd=repo_root(), check=True)
 

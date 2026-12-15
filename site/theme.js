@@ -14,6 +14,8 @@
     document.querySelector('meta[name="theme-color"]').content = dark ? '#0a1022' : '#ffffff';
     const toggle = document.querySelector('#theme');
     if (toggle) {
+      const label = toggle.querySelector('span');
+      if (label) label.textContent = dark ? 'Light' : 'Dark';
       toggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
       toggle.setAttribute('aria-label', toggle.title);
     }

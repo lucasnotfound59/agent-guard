@@ -166,7 +166,7 @@ function analyze() {
   timer = setTimeout(() => {
     try {
       if (!worker) {
-        worker = new Worker('checker.mjs', { type: 'module' });
+        worker = new Worker('checker.mjs?v=f747e0a32750', { type: 'module' });
         worker.onerror = () => {
           clearTimeout(timeout);
           worker.terminate();
@@ -254,6 +254,6 @@ function start(data) {
   });
   show(defaults.edit);
 }
-fetch('examples.json').then(response => response.json()).then(start).catch(() => {
+fetch('examples.json?v=87e59de02ea8').then(response => response.json()).then(start).catch(() => {
   failure('The examples could not load. Refresh the page to try again.');
 });

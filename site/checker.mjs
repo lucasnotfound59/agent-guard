@@ -49,7 +49,7 @@ export function check(rules, { mode, text, path = '' }) {
 }
 
 if (typeof self !== 'undefined') {
-  const ready = fetch('./patterns.json').then(res => res.json()).then(compile);
+  const ready = fetch('./patterns.json?v=03a7306c3a60').then(res => res.json()).then(compile);
   self.onmessage = async ({ data }) => {
     try {
       const rules = await ready;
